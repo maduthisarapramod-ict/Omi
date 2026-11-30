@@ -1,58 +1,39 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Privacy Policy - OMI Royal</title>
-  <style>
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      line-height: 1.6;
-      color: #222;
-      max-width: 800px;
-      margin: 0 auto;
-      padding: 24px 16px;
-      background: #f9fafb;
-    }
-    .card {
-      background: #fff;
-      padding: 28px;
-      border-radius: 12px;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
-    }
-    h1 { color: #0b3d24; margin-top: 0; }
-    h2 { color: #145a36; margin-top: 24px; font-size: 1.2rem; }
-    p, li { color: #444; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy Policy – OMI Royal</title>
+<style>
+body{font-family:system-ui,-apple-system,sans-serif;background:#07281a;color:#eef7f1;line-height:1.7;margin:0;padding:24px 16px}
+.wrap{max-width:760px;margin:0 auto;background:rgba(5,30,20,.88);border:1.5px solid rgba(255,200,80,.35);border-radius:18px;padding:28px}
+h1,h2{color:#ffc83d}
+a{color:#7dff8a}
+.back{display:inline-block;margin-bottom:18px;text-decoration:none;font-weight:700}
+</style>
 </head>
 <body>
-  <div class="card">
-    <h1>Privacy Policy for OMI Royal</h1>
-    <p><strong>Effective Date:</strong> November 29, 2026</p>
-    <p><strong>Developer:</strong> Pramod Maduthisara</p>
+<div class="wrap">
+  <a class="back" href="index.html">← Back to Home</a>
+  <h1>Privacy Policy</h1>
+  <p><strong>Last Updated:</strong> November 2026</p>
+  <p>OMI Royal ("we", "our", or "us") is developed and operated by Pramod Maduthisara. This Privacy Policy explains how information is collected, used, and protected when you visit <code>maduthisarapramod-ict.github.io</code> or play OMI Royal.</p>
 
-    <p>OMI Royal ("we", "our", or "the app") is a traditional Sri Lankan card game designed for entertainment. We respect your privacy and are committed to protecting it.</p>
+  <h2>1. Information We Collect</h2>
+  <p>OMI Royal does not require user registration, passwords, or personal identity uploads to play. Your chosen display nickname, language preference, and temporary room session identifiers are stored locally on your device via browser <code>localStorage</code>.</p>
 
-    <h2>1. Information We Collect and Use</h2>
-    <ul>
-      <li><strong>Player Display Name & Preferences:</strong> Any nickname you enter and your language selection (Sinhala, English, or Tamil) are stored locally on your device using browser storage (<code>localStorage</code>) solely to improve your gameplay experience.</li>
-      <li><strong>Multiplayer Gameplay Data:</strong> When using the "Play with friends" online mode, temporary session identifiers, room codes, card moves, and in-game chat messages are transmitted in real time via public MQTT relay brokers (such as EMQX, HiveMQ, or Mosquitto) strictly to synchronize the game between players. We do not permanently store chat logs or gameplay history on any server.</li>
-    </ul>
+  <h2>2. Google AdSense & Advertising Cookies</h2>
+  <p>We use Google AdSense to display advertisements. Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to this website or other websites.</p>
+  <ul>
+    <li>Google's use of advertising cookies enables it and its partners to serve ads to users based on their visit to OMI Royal and/or other sites on the Internet.</li>
+    <li>Users may opt out of personalized advertising by visiting <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener">Google Ads Settings</a>.</li>
+  </ul>
 
-    <h2>2. Data Sharing and Third-Party Services</h2>
-    <p>We do not sell, rent, or trade any user information. The app does not require account registration, email addresses, phone numbers, or location permissions. External resources used include Google Fonts for typography and public MQTT brokers for real-time multiplayer communication.</p>
+  <h2>3. Multiplayer Connectivity</h2>
+  <p>When you join or create a private multiplayer room, real-time game moves and in-room chat messages are transmitted over encrypted WebSocket (MQTT) brokers solely to synchronize gameplay among the 4 players in that room. Chat messages are not permanently stored on any server.</p>
 
-    <h2>3. Data Retention and Deletion</h2>
-    <p>All locally stored preferences and active room sessions remain only on your device and can be cleared at any time by clearing the app's storage/cache or uninstalling the app.</p>
-
-    <h2>4. Children's Privacy</h2>
-    <p>OMI Royal does not knowingly collect any personally identifiable information from children under the age of 13.</p>
-
-    <h2>5. Changes to This Policy</h2>
-    <p>We may update this Privacy Policy from time to time. Any changes will be posted on this page with an updated effective date.</p>
-
-    <h2>6. Contact Us</h2>
-    <p>If you have any questions or suggestions about this Privacy Policy, please contact the developer at: <strong>maduthisarapramod@gmail.com</strong> <em>(Replace with your active email address)</em></p>
-  </div>
+  <h2>4. Contact Us</h2>
+  <p>If you have any questions regarding this Privacy Policy, please visit our <a href="contact.html">Contact page</a>.</p>
+</div>
 </body>
 </html>
