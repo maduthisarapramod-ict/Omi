@@ -59,7 +59,9 @@ html[lang=si] .o,html[lang=ta] .o{font-size:28px}
 .legal-links{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.15);font-size:13px}
 .legal-links a{color:var(--gold);text-decoration:none;font-weight:700}
 .legal-links a:hover{text-decoration:underline}
-
+@media (display-mode: standalone), (display-mode: fullscreen) {
+  .pub-content { display: none !important; }
+}
 .lang{display:flex;gap:4px;background:rgba(0,0,0,.35);padding:3px;border-radius:30px}
 .lang button{font:inherit;font-size:14px;border:0;background:transparent;color:#fff;padding:5px 11px;border-radius:30px;cursor:pointer}
 .lang button.on{background:var(--gold);color:#5a3200;font-weight:700}
