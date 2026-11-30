@@ -713,7 +713,7 @@ const q=new URLSearchParams(location.search).get('room');
 applyLang();
 if(q&&/^\d{6}$/.test(q)){show('room');$('#cd').value=q;setTimeout(()=>{try{$('#nm2').focus()}catch(e){}},300)}
 
-/* ===== VOICE CHAT (start) – WebRTC peer-to-peer, signaling over free MQTT ===== */
+/* ===== VOICE CHAT (start) – direct (WebRTC) first, free MQTT relay as backup ===== */
 (()=>{
 const ICE=[
  {urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']},
@@ -722,14 +722,85 @@ const ICE=[
  {urls:'turn:YOUR_TURN_HOST:3478',username:'USERNAME',credential:'PASSWORD'} */
 ];
 const M={
- en:{on:'Voice chat on 🎙️',mute:'Mic off 🔇',unmute:'Mic on 🎙️',end:'Left voice chat',deny:'Please allow microphone access',nosup:'Voice chat is not supported in this browser',fail:'Voice could not connect (network blocked)',tap:'Tap the screen to hear voice'},
- si:{on:'Voice chat එක පටන් ගත්තා 🎙️',mute:'Mic එක off 🔇',unmute:'Mic එක on 🎙️',end:'Voice chat එකෙන් ඉවත් වුණා',deny:'Microphone එකට අවසර දෙන්න',nosup:'මේ browser එකේ voice chat වැඩ කරන්නේ නැහැ',fail:'Voice සම්බන්ධ වුණේ නැහැ (network එක block කරනවා)',tap:'Voice ඇහෙන්න screen එක tap කරන්න'},
- ta:{on:'குரல் அரட்டை தொடங்கியது 🎙️',mute:'மைக் அணைக்கப்பட்டது 🔇',unmute:'மைக் இயக்கப்பட்டது 🎙️',end:'குரல் அரட்டையிலிருந்து வெளியேறினீர்கள்',deny:'மைக்ரோஃபோன் அனுமதி தரவும்',nosup:'இந்த உலாவியில் குரல் அரட்டை இயங்காது',fail:'குரல் இணைக்க முடியவில்லை (நெட்வொர்க் தடை)',tap:'குரல் கேட்க திரையைத் தட்டவும்'}
+ en:{on:'Voice chat on 🎙️',mute:'Mic off 🔇',unmute:'Mic on 🎙️',end:'Left voice chat',deny:'Please allow microphone access',nosup:'Voice chat is not supported in this browser',tap:'Tap the screen to hear voice'},
+ si:{on:'Voice chat එක පටන් ගත්තා 🎙️',mute:'Mic එක off 🔇',unmute:'Mic එක on 🎙️',end:'Voice chat එකෙන් ඉවත් වුණා',deny:'Microphone එකට අවසර දෙන්න',nosup:'මේ browser එකේ voice chat වැඩ කරන්නේ නැහැ',tap:'Voice ඇහෙන්න screen එක tap කරන්න'},
+ ta:{on:'குரல் அரட்டை தொடங்கியது 🎙️',mute:'மைக் அணைக்கப்பட்டது 🔇',unmute:'மைக் இயக்கப்பட்டது 🎙️',end:'குரல் அரட்டையிலிருந்து வெளியேறினீர்கள்',deny:'மைக்ரோஃபோன் அனுமதி தரவும்',nosup:'இந்த உலாவியில் குரல் அரட்டை இயங்காது',tap:'குரல் கேட்க திரையைத் தட்டவும்'}
 };
 const say=k=>toast((M[L]||M.en)[k]);
 const box=$('#vcBox'),mic=$('#vcMic'),end=$('#vcEnd'),num=$('#vcNum');
 const rid=()=>Math.random().toString(36).slice(2,10);
 let S=null;
+
+/* ---- backup path: if a direct connection is blocked, voice goes through the free MQTT server ---- */
+const RATE=8000,CHUNK=960;
+const STEP=[7,8,9,10,11,12,13,14,16,17,19,21,23,25,28,31,34,37,41,45,50,55,60,66,73,80,88,97,107,118,130,143,157,173,190,209,230,253,279,307,337,371,408,449,494,544,598,658,724,796,876,963,1060,1166,1282,1411,1552,1707,1878,2066,2272,2499,2749,3024,3327,3660,4026,4428,4871,5358,5894,6484,7132,7845,8630,9493,10442,11487,12635,13899,15289,16818,18500,20350,22385,24623,27086,29794,32767];
+const IDX=[-1,-1,-1,-1,2,4,6,8];
+const clamp=(v,a,b)=>v<a?a:v>b?b:v;
+function adStep(st,n){
+ const step=STEP[st.i];let d=step>>3;
+ if(n&4)d+=step;if(n&2)d+=step>>1;if(n&1)d+=step>>2;
+ st.p=clamp(st.p+(n&8?-d:d),-32768,32767);st.i=clamp(st.i+IDX[n&7],0,88);
+}
+function encode(pcm,st){
+ const out=new Uint8Array(3+(pcm.length>>1));
+ out[0]=(st.p>>8)&255;out[1]=st.p&255;out[2]=st.i;
+ for(let k=0;k<pcm.length;k++){
+  let diff=pcm[k]-st.p,n=0,step=STEP[st.i];
+  if(diff<0){n=8;diff=-diff}
+  if(diff>=step){n|=4;diff-=step}
+  if(diff>=step>>1){n|=2;diff-=step>>1}
+  if(diff>=step>>2)n|=1;
+  adStep(st,n);
+  if(k&1)out[3+(k>>1)]|=n<<4;else out[3+(k>>1)]=n;
+ }
+ return out;
+}
+function decode(b){
+ const st={p:(b[0]<<24>>16)|b[1],i:clamp(b[2],0,88)},f=new Float32Array((b.length-3)*2);
+ for(let k=0;k<f.length;k++){adStep(st,(b[3+(k>>1)]>>(k&1?4:0))&15);f[k]=st.p/32768}
+ return f;
+}
+const direct=p=>!!(p&&p.pc&&p.pc.connectionState==='connected');
+
+function startRelay(s){
+ const ac=s.ac;if(!ac)return;
+ const src=ac.createMediaStreamSource(s.stream),proc=ac.createScriptProcessor(2048,1,1),zero=ac.createGain();
+ zero.gain.value=0;src.connect(proc);proc.connect(zero);zero.connect(ac.destination);
+ const ratio=ac.sampleRate/RATE,st={p:0,i:0};
+ let pcm=new Int16Array(CHUNK),len=0,sum=0,cnt=0,pos=0,energy=0,hang=0,prev=null;
+ proc.onaudioprocess=e=>{
+  if(S!==s)return;
+  const x=e.inputBuffer.getChannelData(0);
+  for(let k=0;k<x.length;k++){
+   sum+=x[k];cnt++;pos++;
+   if(pos<ratio)continue;
+   pos-=ratio;const v=clamp(sum/cnt,-1,1);sum=0;cnt=0;
+   pcm[len++]=v*32767;energy+=v*v;
+   if(len<CHUNK)continue;
+   const loud=Math.sqrt(energy/CHUNK)>.008,chunk=pcm;pcm=new Int16Array(CHUNK);len=0;energy=0;
+   if(loud)hang=5;
+   const need=!s.muted&&Object.values(s.peers).some(p=>!direct(p));
+   if(need&&hang>0){
+    hang--;
+    if(prev){sendAudio(encode(prev,st));prev=null}
+    sendAudio(encode(chunk,st));
+   }else prev=need?chunk:null;
+  }
+ };
+ s.nodes=[src,proc,zero];
+}
+function sendAudio(b){try{if(S&&S.c&&S.c.connected)S.c.publish(top('a/'+S.id),b,{qos:0})}catch(e){}}
+function onAudio(id,b){
+ const s=S;if(!s||!s.ac||id===s.id||b.length<4||b.length>2000)return;
+ const p=s.peers[id];if(!p)return;
+ p.seen=Date.now();
+ if(direct(p))return;
+ const f=decode(b),ac=s.ac,buf=ac.createBuffer(1,f.length,RATE);buf.getChannelData(0).set(f);
+ const node=ac.createBufferSource();node.buffer=buf;node.connect(ac.destination);
+ const now=ac.currentTime;
+ if(!p.next||p.next<now+.02||p.next>now+1.5)p.next=now+.25;
+ node.start(p.next);p.next+=buf.duration;
+}
 
 const top=to=>'omi/v1/'+S.code+'/vc/'+to;
 const send=(to,o,q)=>{try{if(S&&S.c&&S.c.connected)S.c.publish(top(to),JSON.stringify({...o,from:S.id}),{qos:q||0})}catch(e){}};
@@ -741,11 +812,11 @@ function paint(){
  mic.classList.toggle('live',j&&!S.muted);
  mic.classList.toggle('off',j&&S.muted);
  mic.firstChild.textContent=j&&S.muted?'🔇':'🎙️';
- const n=S?Object.values(S.peers).filter(p=>p.pc&&p.pc.connectionState==='connected').length:0;
+ const n=S?Object.keys(S.peers).length:0;
  num.textContent=n;num.classList.toggle('on',n>0);
 }
 
-function playAll(){document.querySelectorAll('audio.vc-au').forEach(a=>{if(a.paused)a.play().catch(()=>{})})}
+function playAll(){if(S&&S.ac&&S.ac.state!=='running')S.ac.resume().catch(()=>{});document.querySelectorAll('audio.vc-au').forEach(a=>{if(a.paused)a.play().catch(()=>{})})}
 document.addEventListener('click',playAll);
 
 function closePc(p){
@@ -767,7 +838,7 @@ function makePc(id,cid){
  };
  pc.onconnectionstatechange=()=>{
   if(S!==s)return;
-  if(pc.connectionState==='failed'){if(!p.warned){p.warned=true;say('fail')}p.born=0}
+  if(pc.connectionState==='failed')p.born=0;
   paint();
  };
  return pc;
@@ -827,19 +898,22 @@ async function join(){
  const i=+String(roomCode).slice(-1);
  if(typeof mqtt==='undefined'||!BROKERS[i])return toast(T('nonet'));
  if(!window.RTCPeerConnection||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return say('nosup');
- const s=S={id:rid()+rid(),code:roomCode,peers:{},muted:false,stream:null,c:null,timer:null};
+ const s=S={id:rid()+rid(),code:roomCode,peers:{},muted:false,stream:null,c:null,timer:null,ac:null,nodes:[]};
+ /* must be created during the tap, or phones keep it silent */
+ try{s.ac=new(window.AudioContext||window.webkitAudioContext)();s.ac.resume().catch(()=>{})}catch(e){}
  paint();
  let stream;
  try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:false})}
- catch(e){if(S===s){S=null;paint();say('deny')}return}
+ catch(e){if(s.ac)s.ac.close().catch(()=>{});if(S===s){S=null;paint();say('deny')}return}
  if(S!==s){stream.getTracks().forEach(t=>t.stop());return}
  s.stream=stream;
+ try{startRelay(s)}catch(e){}
  try{
   s.c=mqtt.connect(BROKERS[i],{clientId:'omiv_'+s.id,clean:true,reconnectPeriod:2000,connectTimeout:8000,keepalive:20,
    will:{topic:top('all'),payload:JSON.stringify({t:'bye',from:s.id}),qos:0,retain:false}});
  }catch(e){leave();return toast(T('connprob'))}
- s.c.on('connect',()=>{if(S!==s)return;s.c.subscribe([top('all'),top(s.id)],{qos:1},err=>{if(S===s&&!err)send('all',{t:'hi',ask:1})})});
- s.c.on('message',(t,payload)=>{if(S!==s)return;let m;try{m=JSON.parse(payload.toString())}catch(e){return}onMsg(m)});
+ s.c.on('connect',()=>{if(S!==s)return;s.c.subscribe([top('all'),top(s.id),top('a/+')],{qos:1},err=>{if(S===s&&!err)send('all',{t:'hi',ask:1})})});
+ s.c.on('message',(t,payload)=>{if(S!==s)return;const pre=top('a/');if(t.startsWith(pre))return onAudio(t.slice(pre.length),payload);let m;try{m=JSON.parse(payload.toString())}catch(e){return}onMsg(m)});
  s.c.on('error',()=>{});
  s.timer=setInterval(()=>{
   if(S!==s)return;
@@ -855,6 +929,8 @@ function leave(){
  send('all',{t:'bye'},0);
  S=null;clearInterval(s.timer);
  for(const id in s.peers)closePc(s.peers[id]);
+ s.nodes.forEach(n=>{try{n.onaudioprocess=null;n.disconnect()}catch(e){}});
+ if(s.ac)s.ac.close().catch(()=>{});
  if(s.stream)s.stream.getTracks().forEach(t=>t.stop());
  try{s.c&&s.c.end()}catch(e){}
  paint();
