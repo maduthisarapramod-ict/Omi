@@ -1,8 +1,12 @@
-[{
-      "relation": ["delegate_permission/common.handle_all_urls"],
-      "target": {
-        "namespace": "android_app",
-        "package_name": "io.github.maduthisarapramod_ict.twa",
-        "sha256_cert_fingerprints": ["A8:40:14:87:CD:91:19:3B:C9:C2:6D:B7:D2:46:B8:E5:6F:28:BE:A2:C5:2C:49:8F:80:F6:10:4C:2C:24:B6:84"]
-      }
-    }]
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.maduthisarapramod_ict.twa",
+      "sha256_cert_fingerprints": [
+      A6:8B:A8:4C:15:A1:82:F7:AA:76:A3:DC:F3:49:B5:22:0D:F7:11:B4:C9:F4:62:27:EC:EE:4B:11:D3:BC:12:73
+      ]
+    }
+  }
+]
