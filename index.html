@@ -1,16 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5437407907797124"
-     crossorigin="anonymous"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="author" content="Pramod Maduthisara">
+<meta name="description" content="Play OMI Royal online for free – the authentic Sri Lankan 4-player trick-taking card game. Play solo against smart AI bots or create a private room with friends.">
 <meta name="theme-color" content="#0b3d24">
 <meta name="color-scheme" content="light only">
 <meta name="supported-color-schemes" content="light">
 <meta name="darkreader-lock">
-<title>OMI Royal – The Sri Lankan card game</title>
+<title>OMI Royal – The Sri Lankan Card Game</title>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5437407907797124"
+     crossorigin="anonymous"></script>
 <link rel="manifest" href="manifest.json">
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');</script>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Lilita+One&family=Noto+Sans+Sinhala:wght@500;700&family=Noto+Sans+Tamil:wght@500;700&display=swap" rel="stylesheet">
@@ -26,7 +27,6 @@ body{font-family:Fredoka,"Noto Sans Sinhala","Noto Sans Tamil","Trebuchet MS",sa
 .scr>*{position:relative}
 .scr.on{display:flex}
 .lil{font-family:"Lilita One","Noto Sans Sinhala","Noto Sans Tamil","Arial Black",sans-serif;font-weight:400}
-/* buttons */
 .btn{font-family:"Lilita One","Noto Sans Sinhala","Noto Sans Tamil",sans-serif;font-size:24px;letter-spacing:.03em;color:#fff;border:0;border-radius:40px;padding:12px 38px;cursor:pointer;text-shadow:0 2px 0 rgba(0,0,0,.3);transition:transform .1s,filter .2s;max-width:100%}
 .btn:active{transform:translateY(3px)}
 .btn:hover{filter:brightness(1.08)}
@@ -48,14 +48,23 @@ html[lang=si] .o,html[lang=ta] .o{font-size:28px}
 .panel{width:100%;max-width:520px;background:rgba(5,30,20,.74);border:2px solid rgba(255,200,80,.35);border-radius:22px;padding:16px;display:flex;flex-direction:column;align-items:center;gap:12px;backdrop-filter:blur(4px)}
 .bar{width:100%;display:flex;align-items:center;gap:10px;background:linear-gradient(#a8692f,#6e3f18);border-radius:16px;padding:8px 12px;box-shadow:0 4px 0 #3e220b;font-size:22px}
 .bar>span{flex:1}
-.credit{margin-top:auto;font-size:13px;opacity:.8;text-align:center;padding-top:8px;padding-bottom:54px}
-/* language switch */
+.credit{margin-top:auto;font-size:13px;opacity:.85;text-align:center;padding-top:8px;padding-bottom:24px}
+
+.pub-content{width:100%;max-width:520px;background:rgba(4,24,16,.84);border:1.5px solid rgba(255,200,80,.28);border-radius:20px;padding:18px 20px;margin-top:16px;text-align:left;line-height:1.6;font-size:14.5px;color:#eef7f1}
+.pub-content h1{font-family:"Lilita One",sans-serif;font-size:22px;color:var(--gold);margin-bottom:8px;font-weight:400;letter-spacing:.02em}
+.pub-content h2{font-family:"Lilita One",sans-serif;font-size:18px;color:#8effa2;margin:14px 0 6px;font-weight:400}
+.pub-content p{margin-bottom:10px;opacity:.94}
+.pub-content ul{margin-left:20px;margin-bottom:10px}
+.pub-content li{margin-bottom:5px}
+.legal-links{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.15);font-size:13px}
+.legal-links a{color:var(--gold);text-decoration:none;font-weight:700}
+.legal-links a:hover{text-decoration:underline}
+
 .lang{display:flex;gap:4px;background:rgba(0,0,0,.35);padding:3px;border-radius:30px}
 .lang button{font:inherit;font-size:14px;border:0;background:transparent;color:#fff;padding:5px 11px;border-radius:30px;cursor:pointer}
 .lang button.on{background:var(--gold);color:#5a3200;font-weight:700}
 #home>.lang{position:absolute;top:max(10px,env(safe-area-inset-top));right:12px;z-index:5}
-/* logo */
-.fan{position:relative;width:210px;height:150px;margin-top:34px;animation:fl 3.5s ease-in-out infinite}
+.fan{position:relative;width:210px;height:150px;margin-top:34px;flex:none;animation:fl 3.5s ease-in-out infinite}
 @keyframes fl{50%{transform:translateY(-6px)}}
 .fan .card{position:absolute;left:50%;bottom:0;width:92px;margin-left:-46px;transform-origin:50% 120%;box-shadow:0 6px 14px rgba(0,0,0,.45)}
 .crown{position:absolute;left:50%;top:-34px;width:92px;margin-left:-46px;z-index:5;filter:drop-shadow(0 4px 3px rgba(0,0,0,.45))}
@@ -63,7 +72,6 @@ html[lang=si] .o,html[lang=ta] .o{font-size:28px}
 .logo span{display:block;background:linear-gradient(#fff6a0,#ffc400 45%,#ff7a00);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:9px #3a1600;paint-order:stroke fill}
 .logo::before{content:attr(data-t);position:absolute;inset:0;z-index:-1;color:#fff;-webkit-text-stroke:30px #fff;filter:drop-shadow(0 8px 0 rgba(0,0,0,.35))}
 .rib{position:relative;font-family:"Lilita One",sans-serif;font-size:26px;letter-spacing:.38em;padding:3px 34px 3px 42px;margin-top:-6px;color:#fff3b0;text-shadow:0 2px 0 #5a0a18;background:linear-gradient(#e8344b,#a3112a);clip-path:polygon(0 0,100% 0,95% 50%,100% 100%,0 100%,5% 50%);filter:drop-shadow(0 4px 0 rgba(0,0,0,.35))}
-/* cards */
 .card{container-type:inline-size;position:relative;aspect-ratio:5/7;border-radius:7%;background:linear-gradient(145deg,#fff,#efefef);box-shadow:0 2px 5px rgba(0,0,0,.45),inset 0 0 0 .6cqw #cfcfcf;user-select:none;font-family:Fredoka,sans-serif}
 .card.red{color:#d4202c}.card.blk{color:#16161a}
 .ix{position:absolute;left:7cqw;top:5cqw;display:flex;flex-direction:column;align-items:center;line-height:.95;font-weight:700}
@@ -76,7 +84,6 @@ html[lang=si] .o,html[lang=ta] .o{font-size:28px}
 .cback{background:#fff;color:#7b1230}
 .cback::before{content:"";position:absolute;inset:5%;border-radius:5%;background:repeating-linear-gradient(45deg,#7b1230 0 3cqw,#a01a40 3cqw 6cqw);box-shadow:inset 0 0 0 1.6cqw #f3c969}
 .cback::after{content:"O";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:40cqw;height:40cqw;border-radius:50%;background:radial-gradient(#ffe27a,#d99a12);font:400 28cqw/40cqw "Lilita One",sans-serif;text-align:center;box-shadow:0 0 0 1.4cqw #7b1230}
-/* table & modern scoreboard */
 #tbl{padding:0;gap:0;overflow:hidden}
 #tbl::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.38));pointer-events:none}
 #ring{position:absolute;left:50%;top:47%;width:88%;height:46%;transform:translate(-50%,-50%);border:2px solid rgba(255,215,100,.28);border-radius:50%;box-shadow:inset 0 0 40px rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center;font:400 min(24vw,120px) "Lilita One",sans-serif;color:rgba(255,215,100,.09)}
@@ -98,7 +105,6 @@ html[lang=si] .o,html[lang=ta] .o{font-size:28px}
 #trump i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;background:#fff;border-radius:9px;padding:0 7px;min-width:28px;height:26px;font-size:22px;box-shadow:0 2px 0 rgba(0,0,0,.25)}
 #tcount{font-size:12px;opacity:.92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hud-acts{display:flex;align-items:center;gap:5px;flex:none}
-/* players & glowing turn avatars */
 .op{position:absolute;display:flex;flex-direction:column;align-items:center;gap:4px;z-index:2}
 .op.p2{top:calc(env(safe-area-inset-top,0px) + 74px);left:50%;transform:translateX(-50%)}
 .op.p1{left:6px;top:27%}.op.p3{right:6px;top:27%}
@@ -115,7 +121,6 @@ html[lang=si] .o,html[lang=ta] .o{font-size:28px}
 .oh{display:flex;align-items:center}
 .oh .card{width:30px;margin-left:-19px;box-shadow:0 1px 3px rgba(0,0,0,.5);transition:transform .2s}.oh .card:first-child{margin-left:0}
 .oh.v{flex-direction:column}.oh.v .card{margin-left:0;margin-top:-34px}.oh.v .card:first-child{margin-top:0}
-/* floating avatar chat bubbles */
 .cbub{position:absolute;max-width:min(44vw,190px);background:rgba(255,252,240,.96);color:#1d1607;padding:6px 11px;border-radius:14px;font-size:13px;line-height:1.25;font-weight:600;box-shadow:0 6px 18px rgba(0,0,0,.38);border:2px solid var(--teamA);pointer-events:none;z-index:12;white-space:normal;word-break:break-word;animation:bubIn .25s cubic-bezier(.22,1,.36,1)}
 .cbub.them{border-color:var(--teamB)}
 .cbub.out{opacity:0;transform:translateY(-6px) scale(.95);transition:opacity .3s,transform .3s}
@@ -127,7 +132,6 @@ html[lang=si] .o,html[lang=ta] .o{font-size:28px}
 @keyframes bubIn{from{opacity:0;transform:translateY(6px) scale(.86)}}
 .op.p2 .cbub{animation:bubIn2 .25s cubic-bezier(.22,1,.36,1)}
 @keyframes bubIn2{from{opacity:0;transform:translateX(-50%) translateY(6px) scale(.86)}}
-/* tricks & smooth card animations */
 #tricks{position:absolute;left:50%;top:47%;width:min(64vw,350px);height:min(50vw,290px);transform:translate(-50%,-50%);z-index:2}
 .tk{position:absolute;width:var(--tw);transform:translate(-50%,-50%) rotate(var(--r));transition:box-shadow .25s}
 .tk.p0{left:50%;top:68%}.tk.p1{left:20%;top:46%}.tk.p2{left:50%;top:24%}.tk.p3{left:80%;top:46%}
@@ -150,22 +154,6 @@ html[lang=si] .o,html[lang=ta] .o{font-size:28px}
 .deal{animation:deal .5s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--i)*55ms)}
 @keyframes deal{from{transform:translate(0,-55vh) rotate(140deg) scale(.42);opacity:0}}
 #st{position:absolute;left:0;right:0;top:calc(47% + min(30vw,175px));text-align:center;font-size:17px;color:var(--gold);text-shadow:0 2px 4px #000;z-index:3;pointer-events:none}
-/* contextual commentary banner */
-#banner{position:absolute;left:50%;bottom:calc(var(--hw)*1.4 + 62px);transform:translateX(-50%) translateY(8px);z-index:7;pointer-events:none;display:none;max-width:min(90vw,390px);width:max-content;background:rgba(10,28,18,.92);border:2px solid var(--gold);border-radius:16px;padding:7px 14px;box-shadow:0 8px 24px rgba(0,0,0,.5);backdrop-filter:blur(6px);align-items:center;gap:9px;opacity:0}
-#banner.on{display:flex;animation:banIn .32s cubic-bezier(.22,1,.36,1) forwards}
-#banner.good{border-color:#5ef078;background:rgba(10,42,24,.94)}
-#banner.warn{border-color:#ff7b7b;background:rgba(48,14,18,.94)}
-#banner.gold{border-color:#ffd23d;background:linear-gradient(135deg,rgba(62,38,4,.96),rgba(32,18,2,.96))}
-#banner.info{border-color:#5ec4ff;background:rgba(10,30,48,.94)}
-#banner .bi{font-size:22px;line-height:1;flex:none}
-#banner .bt{display:flex;flex-direction:column;line-height:1.18}
-#banner .bt b{font-size:14px;color:var(--gold)}
-#banner.good .bt b{color:#8effa2}
-#banner.warn .bt b{color:#ff9c9c}
-#banner.info .bt b{color:#8cd6ff}
-#banner .bt span{font-size:12.5px;color:#f5f5f5}
-@keyframes banIn{from{opacity:0;transform:translateX(-50%) translateY(10px) scale(.94)}to{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}}
-/* pick & game over */
 #pick,#over{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);z-index:6;display:none;text-align:center;width:min(92vw,420px)}
 #pick.on,#over.on{display:block}
 #pick .panel{padding:14px;gap:10px}
@@ -173,113 +161,70 @@ html[lang=si] .o,html[lang=ta] .o{font-size:28px}
 .sb.r{color:#d4202c;background:#fff}.sb.k{color:#16161a}
 #over .panel{max-width:340px;gap:10px;margin:auto}
 #over h2{font:400 32px "Lilita One","Noto Sans Sinhala","Noto Sans Tamil",sans-serif;color:var(--gold)}
-/* reactions & quick Singlish banter popover */
-.rx{display:none;position:absolute;right:8px;top:calc(env(safe-area-inset-top,0px) + 60px);z-index:19;gap:6px;background:rgba(12,24,18,.95);border:2px solid rgba(255,200,80,.45);padding:10px;border-radius:18px;flex-direction:column;width:min(88vw,290px);box-shadow:0 12px 30px rgba(0,0,0,.55);backdrop-filter:blur(6px)}
+.rx{display:none;position:absolute;right:8px;top:calc(env(safe-area-inset-top,0px) + 60px);z-index:19;gap:6px;background:rgba(12,24,18,.95);border:2px solid rgba(255,200,80,.45);padding:10px;border-radius:18px;flex-wrap:wrap;justify-content:center;width:min(88vw,290px);box-shadow:0 12px 30px rgba(0,0,0,.55);backdrop-filter:blur(6px)}
 .rx.on{display:flex}
-.rx-em{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
-.rx-em button{font-size:24px;background:rgba(255,255,255,.08);border:0;border-radius:10px;width:42px;height:38px;cursor:pointer;color:#fff;transition:transform .12s,background .12s}
-.rx-em button:hover{background:rgba(255,255,255,.18)}
-.rx-em button:active{transform:scale(1.25)}
-.rx-lbl{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--gold);opacity:.9;text-align:center}
-.rx-qt{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.qchip{font:inherit;font-size:12.5px;font-weight:700;color:#fff7dc;background:linear-gradient(180deg,rgba(255,200,60,.22),rgba(255,140,0,.16));border:1.5px solid rgba(255,200,60,.45);border-radius:12px;padding:7px 8px;cursor:pointer;text-align:center;line-height:1.15;transition:transform .1s,background .15s}
-.qchip:hover{background:linear-gradient(180deg,rgba(255,200,60,.36),rgba(255,140,0,.28))}
-.qchip:active{transform:scale(.96)}
+.rx button{font-size:24px;background:rgba(255,255,255,.08);border:0;border-radius:10px;width:42px;height:38px;cursor:pointer;color:#fff;transition:transform .12s,background .12s}
+.rx button:hover{background:rgba(255,255,255,.18)}
+.rx button:active{transform:scale(1.25)}
 .flyx{position:fixed;font-size:40px;z-index:30;pointer-events:none;animation:up 2.2s ease-out forwards}
 @keyframes up{to{transform:translateY(-110px) scale(1.35);opacity:0}}
-/* lobby team management */
-#teamsGrid{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.team-box{background:rgba(0,0,0,.28);border:2px solid rgba(74,163,255,.45);border-radius:16px;padding:8px;display:flex;flex-direction:column;gap:7px}
+#teamsGrid{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:stretch}
+.team-box{min-width:0;background:rgba(0,0,0,.28);border:2px solid rgba(74,163,255,.45);border-radius:16px;padding:8px;display:flex;flex-direction:column;gap:7px;box-shadow:0 8px 20px rgba(0,0,0,.18)}
 .team-box.tb{border-color:rgba(255,107,107,.45)}
 .team-hd{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 2px}
 .tbadge{font-size:12px;font-weight:700;letter-spacing:.04em;padding:3px 9px;border-radius:99px;text-transform:uppercase;color:#fff}
 .tbadge.a{background:linear-gradient(135deg,#3593ff,#145fc4);box-shadow:0 2px 6px rgba(20,95,196,.4)}
 .tbadge.b{background:linear-gradient(135deg,#ff6767,#c92434);box-shadow:0 2px 6px rgba(201,36,52,.4)}
 .team-sub{font-size:11px;opacity:.78}
-.seat{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:2px solid transparent;border-radius:13px;padding:6px 8px;width:100%;transition:border-color .15s,background .15s}
-.seat.picking{border-color:var(--gold);background:rgba(255,200,60,.16)}
-.seat.target{border-color:#7dff8a;border-style:dashed;cursor:pointer}
+.seat{min-height:58px;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:2px solid transparent;border-radius:13px;padding:6px 8px;width:100%}
 .seat .av{width:34px;height:34px;border-radius:50%;background:#fff7e0;display:flex;align-items:center;justify-content:center;font-size:19px;flex:none;border:2px solid var(--teamA)}
 .team-box.tb .seat .av{border-color:var(--teamB)}
-.seat-info{flex:1;min-width:0;display:flex;flex-direction:column}
+.seat-info{flex:1;min-width:0;display:flex;flex-direction:column;overflow:hidden}
 .seat-info b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .seat-info small{font-size:11px;opacity:.8}
 .seat-acts{display:flex;gap:4px;flex:none}
-.sbtn{font:inherit;font-size:11px;font-weight:700;border:0;border-radius:9px;padding:5px 7px;cursor:pointer;background:rgba(255,255,255,.16);color:#fff;transition:background .15s,transform .1s}
-.sbtn:hover{background:rgba(255,255,255,.28)}
-.sbtn:active{transform:scale(.95)}
+.sbtn{font:inherit;font-size:11px;font-weight:700;border:0;border-radius:9px;padding:5px 7px;cursor:pointer;background:rgba(255,255,255,.16);color:#fff;white-space:nowrap}
 .sbtn.mv{background:rgba(255,200,60,.25);color:#ffe79e}
-.sbtn.mv:hover{background:rgba(255,200,60,.4)}
-#lobChatRow{width:100%;display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.3);border:1.5px solid rgba(255,200,80,.3);border-radius:14px;padding:7px 10px;cursor:pointer;transition:background .15s}
-#lobChatRow:hover{background:rgba(0,0,0,.44)}
+#lobChatRow{min-height:48px;width:100%;display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.3);border:1.5px solid rgba(255,200,80,.3);border-radius:14px;padding:7px 10px;cursor:pointer}
 #lobChatPreview{flex:1;font-size:13px;opacity:.88;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
-/* live text chat drawer */
-#chatBox{position:fixed;right:14px;top:max(58px,calc(env(safe-area-inset-top) + 56px));width:min(94vw,380px);max-height:min(54vh,420px);z-index:25;display:none;flex-direction:column;background:rgba(6,24,16,.94);border:2px solid rgba(255,200,80,.45);border-radius:20px;box-shadow:0 16px 40px rgba(0,0,0,.6);backdrop-filter:blur(8px);overflow:hidden}
+#chatBox{position:fixed;right:14px;top:max(58px,calc(env(safe-area-inset-top) + 56px));width:min(94vw,380px);height:min(58vh,480px);z-index:25;display:none;flex-direction:column;background:rgba(6,24,16,.94);border:2px solid rgba(255,200,80,.45);border-radius:20px;box-shadow:0 16px 40px rgba(0,0,0,.6);backdrop-filter:blur(8px);overflow:hidden}
 #chatBox.on{display:flex}
 .chat-hd{display:flex;align-items:center;gap:8px;padding:9px 12px;background:linear-gradient(#8e5422,#58300e);border-bottom:1px solid rgba(255,200,80,.25)}
 .chat-hd b{flex:1;font-size:15px}
 .chat-x{width:28px;height:28px;border:0;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center}
-.chat-x:hover{background:rgba(255,255,255,.3)}
-#chatMsgs{flex:1;min-height:110px;overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:7px}
+#chatMsgs{flex:1;min-height:110px;overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:7px;scroll-behavior:smooth}
 .cempty{margin:auto;text-align:center;font-size:13px;opacity:.7;padding:16px 8px}
 .cm{display:flex;flex-direction:column;max-width:86%;align-self:flex-start}
 .cm.me{align-self:flex-end;align-items:flex-end}
-.cm.sys{align-self:center;max-width:94%;font-size:11.5px;color:#ffe49a;background:rgba(255,200,60,.14);border-radius:99px;padding:3px 10px}
 .cm-meta{font-size:11px;opacity:.82;margin-bottom:2px;display:flex;align-items:center;gap:4px}
 .cm-dot{width:7px;height:7px;border-radius:50%;background:var(--teamA)}
 .cm.tb .cm-dot{background:var(--teamB)}
-.cm-bub{background:rgba(255,255,255,.13);color:#fff;padding:6px 10px;border-radius:13px 13px 13px 4px;font-size:13.5px;line-height:1.3;word-break:break-word}
+.cm-bub{background:rgba(255,255,255,.13);color:#fff;padding:6px 10px;border-radius:13px 13px 13px 4px;font-size:13.5px;line-height:1.3;overflow-wrap:anywhere}
 .cm.me .cm-bub{background:linear-gradient(135deg,#258a4f,#176437);border:1px solid rgba(125,255,138,.35);border-radius:13px 13px 4px 13px}
-.cm.quick .cm-bub{border:1px solid rgba(255,200,60,.5);color:#fff4c2}
 #chatQuick{display:flex;gap:5px;padding:6px 8px;overflow-x:auto;border-top:1px solid rgba(255,255,255,.1);background:rgba(0,0,0,.22);scrollbar-width:none}
-#chatQuick::-webkit-scrollbar{display:none}
-#chatQuick .qchip{flex:none;padding:5px 9px;font-size:12px;border-radius:99px}
+.qchip{flex:none;padding:5px 9px;font-size:12px;border-radius:99px;font-weight:700;color:#fff7dc;background:rgba(255,200,60,.22);border:1.5px solid rgba(255,200,60,.45);cursor:pointer}
 #chatForm{display:flex;gap:6px;padding:8px;background:rgba(0,0,0,.3);border-top:1px solid rgba(255,255,255,.1)}
 #chatIn{flex:1;min-width:0;font:inherit;font-size:14px;color:#221600;background:#f7ebd0;border:0;border-radius:12px;padding:7px 10px}
-#chatIn::placeholder{color:#7a6a45}
 #chatSend{font:inherit;font-size:14px;font-weight:700;border:0;border-radius:12px;padding:7px 13px;background:linear-gradient(#ffd23d,#ff9100);color:#522500;cursor:pointer}
 .code{font:400 44px "Lilita One",sans-serif;letter-spacing:.12em;background:#0a3a22;border:3px solid #d9a24a;border-radius:14px;padding:4px 18px}
 .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 .rules{text-align:left;font-size:15px;line-height:1.5}.rules li{margin-left:18px;margin-bottom:6px}
-#toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:#fff;color:#14522f;padding:10px 20px;border-radius:30px;font-weight:700;z-index:40;display:none;box-shadow:0 6px 20px rgba(0,0,0,.4);text-align:center;max-width:92vw}
-/* responsive adjustments */
-@media (max-width:520px){
- #teamsGrid{grid-template-columns:1fr}
- #hud{gap:4px;padding:max(6px,env(safe-area-inset-top)) 5px 6px}
- .sc{min-width:54px;padding:2px 6px 3px}
- .sc b{font-size:20px}
- .sc-top{font-size:9px}
- #trump{font-size:16px}
- #trump i{min-width:22px;height:22px;font-size:17px;padding:0 5px}
- #tcount{font-size:11px}
- .ib{width:34px;height:34px;font-size:16px}
- .hud-acts{gap:4px}
-}
-@media (max-width:979px){
- #chatBox{left:50%;right:auto;transform:translateX(-50%)}
-}
-@media (min-width:980px){
- #chatBox{top:16px;bottom:16px;right:16px;width:305px;max-height:none}
- body.chat-open .scr{left:calc(50% - 160px)}
-}
-@media (min-width:1320px){
- body.chat-open .scr{left:50%}
-}
-@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important}}
-
-/* Royal lobby polish + match result presentation */
-#teamsGrid{align-items:stretch}.team-box{min-width:0;box-shadow:0 8px 20px rgba(0,0,0,.18)}
-.team-box .seat{min-height:58px}.team-box .seat .seat-info{overflow:hidden}
-.team-box .seat-acts .sbtn{white-space:nowrap}#lobChatRow{min-height:48px}
-#chatBox{height:min(58vh,480px)}#chatMsgs{scroll-behavior:smooth}.cm-bub{overflow-wrap:anywhere}
 .match-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;margin:4px 0}
 .match-stat{border-radius:14px;padding:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16)}
 .match-stat.a{border-color:rgba(74,163,255,.7)}.match-stat.b{border-color:rgba(255,107,107,.7)}
 .match-stat b{display:block;font:400 25px "Lilita One",sans-serif;color:var(--gold)}
 .match-stat small{font-size:11px;opacity:.8}.result-line{font-size:14px;line-height:1.35;color:#fff4cf}
-#over .panel{box-shadow:0 16px 40px rgba(0,0,0,.42)}
-@media(max-width:520px){.team-box{padding:7px}.team-box .seat{padding:6px}.team-box .seat-acts .sbtn{font-size:10px;padding:5px}}
-
+#toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:#fff;color:#14522f;padding:10px 20px;border-radius:30px;font-weight:700;z-index:40;display:none;box-shadow:0 6px 20px rgba(0,0,0,.4);text-align:center;max-width:92vw}
+@media (max-width:520px){
+ #teamsGrid{grid-template-columns:1fr}
+ #hud{gap:4px;padding:max(6px,env(safe-area-inset-top)) 5px 6px}
+ .sc{min-width:54px;padding:2px 6px 3px}.sc b{font-size:20px}.sc-top{font-size:9px}
+ #trump{font-size:16px}#trump i{min-width:22px;height:22px;font-size:17px;padding:0 5px}
+ #tcount{font-size:11px}.ib{width:34px;height:34px;font-size:16px}.hud-acts{gap:4px}
+}
+@media (max-width:979px){#chatBox{left:50%;right:auto;transform:translateX(-50%)}}
+@media (min-width:980px){#chatBox{top:16px;bottom:16px;right:16px;width:305px;max-height:none}body.chat-open .scr{left:calc(50% - 160px)}}
+@media (min-width:1320px){body.chat-open .scr{left:50%}}
 </style>
 </head>
 <body>
@@ -307,6 +252,30 @@ html[lang=si] .o,html[lang=ta] .o{font-size:28px}
   <button class="btn b" id="bFr" data-i="friends"></button>
   <button class="btn r" id="bRes" style="display:none;font-size:18px;padding:8px 24px"></button>
   <button class="btn g" id="bHow" data-i="how" style="font-size:18px;padding:8px 24px"></button>
+
+  <article class="pub-content">
+    <h1>OMI Royal – Authentic Sri Lankan Trick-Taking Card Game</h1>
+    <p>OMI Royal brings Sri Lanka’s most beloved four-player partnership card game to your browser and mobile device. Whether you are sharpening your strategy solo against intelligent AI opponents or hosting a private room with friends across the globe, OMI Royal delivers fast, fair, and authentic gameplay in English, Sinhala, and Tamil.</p>
+
+    <h2>How to Play OMI (Official Rules)</h2>
+    <ul>
+      <li><strong>Teams & Deck:</strong> Played by 4 players in 2 fixed partnerships (players sitting opposite each other are partners) using a 32-card deck containing ranks 7, 8, 9, 10, Jack, Queen, King, and Ace across all four suits.</li>
+      <li><strong>Choosing Omi (Trump Suit):</strong> Each player is initially dealt 4 cards. The player seated to the right of the dealer inspects their first 4 cards and declares the <em>Omi</em> (trump suit) for the round before the remaining 4 cards are dealt to everyone.</li>
+      <li><strong>Trick-Taking Gameplay:</strong> Players must follow the suit led if they hold a card of that suit. If unable to follow suit, any card may be played. The highest trump card wins the trick; if no trump is played, the highest card of the led suit takes the trick.</li>
+      <li><strong>Scoring & Kapothi:</strong> A hand consists of 8 tricks. Capturing 5 or more tricks earns 1 point. Winning all 8 tricks in a single hand is called a <strong>Kapothi</strong> and awards 2 points. A 4–4 tie carries a +1 bonus point into the next hand. The first team to reach 10 points wins the match.</li>
+    </ul>
+
+    <h2>Winning Tips & Strategy</h2>
+    <p>Successful OMI players count trump cards carefully, signal strength to their partner through smart leads, and save high Aces of non-trump suits for mid-game control. Communicate with your teammate in private rooms using live chat and quick reactions.</p>
+
+    <nav class="legal-links" aria-label="Site Pages">
+      <a href="about.html">About Us</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Service</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </article>
+
   <div class="credit"></div>
 </section>
 
@@ -353,7 +322,7 @@ html[lang=si] .o,html[lang=ta] .o{font-size:28px}
     </div>
     <div class="hud-acts">
       <button class="ib" id="bMute" aria-label="Sound">🔊</button>
-      <button class="ib" id="bRx" aria-label="Reactions & Banter">😀</button>
+      <button class="ib" id="bRx" aria-label="Reactions">😀</button>
       <button class="ib" id="bChat" aria-label="Chat">💬<span class="badge" id="chatBadge"></span></button>
     </div>
   </div>
@@ -362,7 +331,6 @@ html[lang=si] .o,html[lang=ta] .o{font-size:28px}
   <div class="op p2" id="o2"></div><div class="op p1" id="o1"></div><div class="op p3" id="o3"></div><div class="op p0" id="o0"></div>
   <div id="tricks"></div>
   <div id="st"></div>
-  <div id="banner" aria-live="polite"><span class="bi" id="banIco"></span><div class="bt"><b id="banTitle"></b><span id="banMsg"></span></div></div>
   <div id="pick"><div class="panel"><b class="lil" style="font-size:24px" data-i="pick"></b><div class="row" id="suits"></div><small data-i="first4"></small></div></div>
   <div id="over"><div class="panel"><h2 id="oT"></h2><div id="oS"></div><div class="row" id="oB"></div></div></div>
   <div id="hand"></div>
@@ -388,8 +356,6 @@ html[lang=si] .o,html[lang=ta] .o{font-size:28px}
 <script>
 (()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-
-/* ===== languages ===== */
 const I={
 en:{play:'PLAY',friends:'👥 Play with friends',how:'How to play',name:'Your name',room:'Friends Room',create:'Create room',or:'— or join a friend —',code:'6-digit code',join:'Join room',
  copyc:'📋 Copy code',share:'🔗 Share link',rcode:'Room code',seatnote:'Seat 1 + Seat 3 are partners. Empty seats are filled by bots.',start:'START',waiting:'Waiting for the host to start…',
@@ -436,7 +402,6 @@ function applyLang(){
  $('#rulesList').innerHTML=I[L].rules.map(r=>`<li>${r}</li>`).join('');
  $$('.credit').forEach(e=>e.innerHTML=`${T('by')} <b>Pramod Maduthisara</b> · BICT, Uva Wellassa University`);
  $$('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===L));
- $('#suits').previousElementSibling&&0;
  refreshResume();
  if(V)render(V);
  if(lastLob&&$('#room').classList.contains('on')&&$('#rLob').style.display!=='none')lobby(lastLob);
@@ -444,7 +409,6 @@ function applyLang(){
 $$('.lang').forEach(c=>{c.innerHTML='<button data-l="si">සිං</button><button data-l="en">EN</button><button data-l="ta">த</button>'});
 $$('.lang button').forEach(b=>b.onclick=()=>{L=b.dataset.l;try{localStorage.setItem('omiLang',L)}catch(e){}applyLang()});
 
-/* ===== cards ===== */
 const SU=['S','H','D','C'],SG={S:'♠\uFE0E',H:'♥\uFE0E',D:'♦\uFE0E',C:'♣\uFE0E'},RL={11:'J',12:'Q',13:'K',14:'A'};
 const c7=[[38,20],[38,50],[38,80],[62,20],[62,50],[62,80],[50,35]],c4=[[38,18],[38,39],[38,61],[38,82],[62,18],[62,39],[62,61],[62,82]];
 const PIP={7:c7,8:c7.concat([[50,65]]),9:c4.concat([[50,50]]),10:c4.concat([[50,29],[50,71]])};
@@ -456,7 +420,6 @@ function cardEl(c){const e=document.createElement('div'),g=SG[c.s],R=RL[c.r]||c.
 const backEl=()=>{const e=document.createElement('div');e.className='card cback';return e};
 [['H',13,-27],['C',12,-9],['D',11,9],['S',14,27]].forEach(([s,r,a])=>{const e=cardEl({s,r});e.style.transform=`rotate(${a}deg)`;$('#fan').insertBefore(e,$('#fan .crown'))});
 
-/* ===== game logic (runs on host / offline) ===== */
 const BOTN=['You','Nimal','Kasun','Amali'];
 const better=(a,b,Tr)=>a.s===b.s?a.r>b.r:a.s===Tr;
 const canPlay=(h,tr,c)=>{const ls=tr.length?tr[0].card.s:null;return!ls||c.s===ls||!h.some(x=>x.s===ls)};
@@ -494,15 +457,12 @@ const view=seat=>({ver:H.ver|0,phase:H.phase,dealer:H.dealer,turn:H.turn,trump:H
 function push(){H.ver=(H.ver|0)+1;for(const s in hostConns)tx(+s,{t:'st',v:view(+s)});render(view(0));saveHost()}
 function bcastRx(seat,e){for(const s in hostConns)tx(+s,{t:'rx',seat,e});fly(seat,e)}
 
-
-/* ===== live room + match chat ===== */
 let chatHistory=[],chatUnread=0;
 function chatRender(){
  const box=$('#chatMsgs');box.innerHTML='';
  if(!chatHistory.length){const e=document.createElement('div');e.className='cempty';e.textContent=T('emptyChat');box.appendChild(e)}
  chatHistory.slice(-80).forEach(m=>{
-  const row=document.createElement('div');row.className='cm'+(m.pid===PID?' me':'')+(m.team===1?' tb':'')+(m.quick?' quick':'');
-  if(m.sys){row.className='cm sys';row.textContent=m.text;box.appendChild(row);return}
+  const row=document.createElement('div');row.className='cm'+(m.pid===PID?' me':'')+(m.team===1?' tb':'');
   const meta=document.createElement('div');meta.className='cm-meta';const dot=document.createElement('i');dot.className='cm-dot';
   const who=document.createElement('b');who.textContent=m.name||'Player';meta.append(dot,who);
   const bubble=document.createElement('div');bubble.className='cm-bub';bubble.textContent=m.text;row.append(meta,bubble);box.appendChild(row);
@@ -510,32 +470,26 @@ function chatRender(){
 }
 function receiveChat(m){
  if(!m||typeof m.text!=='string')return;
- chatHistory.push({pid:String(m.pid||''),name:String(m.name||'Player').slice(0,16),text:m.text.slice(0,120),team:m.team===1?1:0,quick:!!m.quick});
+ chatHistory.push({pid:String(m.pid||''),name:String(m.name||'Player').slice(0,16),text:m.text.slice(0,120),team:m.team===1?1:0});
  if(chatHistory.length>100)chatHistory.shift();chatRender();
  if(!$('#chatBox').classList.contains('on')){chatUnread++;const badge=$('#chatBadge');badge.textContent=chatUnread>9?'9+':chatUnread;badge.classList.add('on')}
  $('#lobChatPreview').textContent=(m.name||'Player')+': '+m.text;
 }
-function sendChat(text,quick=false){
+function sendChat(text){
  text=String(text||'').trim().slice(0,120);if(!text)return;
- const m={t:'chat',pid:PID,name:myName||'Player',text,quick,team:V?(V.seat%2):0};
+ const m={t:'chat',pid:PID,name:myName||'Player',text,team:V?(V.seat%2):0};
  if(mode==='guest'){if(mq&&mq.connected)pub(tUp(),m);else return toast(T('reconn'))}
  else if(mode==='host'){receiveChat(m);for(const seatNo in hostConns)tx(+seatNo,m)}
  else receiveChat(m);
 }
-function openChat(){
- $('#chatBox').classList.add('on');document.body.classList.add('chat-open');chatUnread=0;
- $('#chatBadge').classList.remove('on');$('#chatBadge').textContent='';chatRender();
-}
+function openChat(){$('#chatBox').classList.add('on');document.body.classList.add('chat-open');chatUnread=0;$('#chatBadge').classList.remove('on');chatRender()}
 function closeChat(){$('#chatBox').classList.remove('on');document.body.classList.remove('chat-open')}
 $('#bChat').onclick=()=>$('#chatBox').classList.contains('on')?closeChat():openChat();
 $('#xChat').onclick=closeChat;$('#lobChatRow').onclick=openChat;
-$('#lobChatRow').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openChat()}};
 $('#chatForm').onsubmit=e=>{e.preventDefault();sendChat($('#chatIn').value);$('#chatIn').value=''};
 $('#chatQuick').innerHTML=['👍','😂','🔥','👏','GG'].map(x=>'<button type="button" class="qchip">'+x+'</button>').join('');
-$$('#chatQuick .qchip').forEach(b=>b.onclick=()=>sendChat(b.textContent,true));
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeChat()});
+$$('#chatQuick .qchip').forEach(b=>b.onclick=()=>sendChat(b.textContent));
 
-/* ===== saved sessions (survive page reload / app switching) ===== */
 function saveHost(){if(mode!=='host')return;try{localStorage.setItem('omiHost',JSON.stringify({code:roomCode,t:Date.now(),H,names,humans,pids,started}))}catch(e){}}
 function savedHost(){try{const s=JSON.parse(localStorage.getItem('omiHost'));if(s&&s.code&&Date.now()-s.t<3*3600e3&&!(s.H&&s.H.phase==='gameEnd'))return s}catch(e){}return null}
 function savedGuest(){try{const s=JSON.parse(localStorage.getItem('omiGuest'));if(s&&s.code&&Date.now()-s.t<3*3600e3)return s}catch(e){}return null}
@@ -545,7 +499,6 @@ function refreshResume(){const b=$('#bRes'),h=savedHost(),g=savedGuest();
  else if(g){b.style.display='';b.textContent=T('rejoin',g.code);b.onclick=()=>{if(noNet())return;cleanup();myName=nameOf();mode='guest';roomCode=g.code;gTry=0;okFlag=false;toast(T('connecting'));gStart(g.code)}}
  else b.style.display='none'}
 
-/* ===== rendering ===== */
 let V=null,prevKeys=new Set(),prevHand=0;
 const avOf=n=>['🦁','🐼','🦊','🐯','🐸','🐵','🦉','🐲','🐧','🦄'][[...String(n)].reduce((a,c)=>a+c.charCodeAt(0),0)%10];
 let ac;function snd(k){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const n=ac.sampleRate*.07,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n);const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();f.type='bandpass';f.frequency.value=k?2000:1100;g.gain.value=.6;s.buffer=b;s.connect(f);f.connect(g);g.connect(ac.destination);s.start()}catch(e){}}
@@ -586,7 +539,6 @@ function render(v){V=v;const rel=s=>(s-v.seat+4)%4,us=v.seat%2,sg=v.trump?SG[v.t
   }}}
 function fly(seat,e){if(!V)return;const el=$('#o'+((seat-V.seat+4)%4)),r=el.getBoundingClientRect(),s=document.createElement('span');s.className='flyx';s.textContent=e;s.style.left=r.left+r.width/2-20+'px';s.style.top=r.top+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),2300)}
 
-/* ===== actions & nav ===== */
 function act(a,v){if(mode==='guest'){if(mq&&mq.connected)pub(tUp(),{t:'act',pid:PID,a,v});else toast(T('reconn'));return}a==='trump'?actTrump(0,v):actPlay(0,v)}
 $('#suits').innerHTML=SU.map(s=>`<button class="sb ${s==='H'||s==='D'?'r':'k'}" data-s="${s}" aria-label="${s}">${SG[s]}</button>`).join('');
 $$('.sb').forEach(b=>b.onclick=()=>act('trump',b.dataset.s));
@@ -605,7 +557,6 @@ $('#bHow').onclick=()=>show('how');$('#xHow').onclick=()=>show('home');
 $('#bBot').onclick=()=>{cleanup();clearSaved();mode='off';names=[nameOf(),...BOTN.slice(1)];myName=names[0];newGame()};
 $('#bFr').onclick=()=>show('room');
 
-/* ===== online: host = game server, public MQTT broker = relay (works on any network) ===== */
 const BROKERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081'];
 const noNet=()=>typeof mqtt==='undefined'&&(toast(T('nonet')),true);
 const tUp=()=>'omi/v1/'+roomCode+'/up',tDn=p=>'omi/v1/'+roomCode+'/dn/'+p;
@@ -663,7 +614,6 @@ function switchLobbyTeam(s){
 }
 function lobPush(){const d={names,humans};for(const s in hostConns)tx(+s,{t:'lob',...d,seat:+s});lobby({...d,seat:0});saveHost()}
 
-/* host */
 const newCode=i=>String(10000+Math.floor(Math.random()*90000))+i;
 $('#mk').onclick=()=>{if(noNet())return;cleanup();clearSaved();myName=nameOf();mode='host';names=[myName,...BOTN.slice(1)];toast(T('connecting'));hostTry(0)};
 function hostTry(i){if(mode!=='host')return;if(i>=BROKERS.length){toast(T('connprob'));home();return}roomCode=newCode(i);hostBoot(i,()=>hostTry(i+1))}
@@ -694,7 +644,7 @@ function hostData(m){if(mode!=='host'||!m||!m.pid)return;const pid=String(m.pid)
  else if(m.t==='act'){hostConns[sc].last=now;m.a==='trump'?actTrump(sc,m.v):actPlay(sc,m.v)}
  else if(m.t==='rx'){if(typeof m.e==='string')bcastRx(sc,m.e.slice(0,3))}
  else if(m.t==='chat'&&typeof m.text==='string'){
-  const msg={t:'chat',pid,name:String(m.name||names[sc]||'Player').slice(0,16),text:String(m.text).slice(0,120),team:sc%2,quick:!!m.quick};
+  const msg={t:'chat',pid,name:String(m.name||names[sc]||'Player').slice(0,16),text:String(m.text).slice(0,120),team:sc%2};
   receiveChat(msg);for(const x in hostConns)tx(+x,msg);
  }
  else if(m.t==='team'&&!started){switchLobbyTeam(sc)}
@@ -706,7 +656,6 @@ $('#start').onclick=()=>{started=true;keepAwake();newGame()};
 $('#cpC').onclick=()=>copy(roomCode);
 $('#cpL').onclick=()=>{const u=location.href.split('#')[0].split('?')[0]+'?room='+roomCode;if(navigator.share)navigator.share({title:'OMI Royal',text:T('sharetxt')+' ('+roomCode+')',url:u}).catch(()=>{});else copy(u)};
 
-/* guest */
 let gTry=0,okFlag=false,gotAny=false,lastRx=0,gVer=-2;
 function gOk(code){okFlag=true;gTry=0;try{localStorage.setItem('omiGuest',JSON.stringify({code,t:Date.now()}))}catch(e){}}
 function gLost(){if(mode!=='guest')return;if(++gTry>12){toast(T('hostleft'));home();return}toast(T('reconn'));setTimeout(()=>{if(mode==='guest')gStart(roomCode)},2500)}
@@ -725,7 +674,7 @@ function gData(m){if(mode!=='guest'||!m)return;gotAny=true;lastRx=Date.now();
  if(m.t==='lob'){gOk(roomCode);lobby(m)}
  else if(m.t==='st'){gOk(roomCode);gVer=m.v.ver;render(m.v)}
  else if(m.t==='rx')fly(m.seat,m.e);
-  else if(m.t==='chat')receiveChat(m);
+ else if(m.t==='chat')receiveChat(m);
  else if(m.t==='pong'){if(m.ver>=0&&m.ver!==gVer)pub(tUp(),{t:'sync',pid:PID})}
  else if(m.t==='unk')pub(tUp(),{t:'hi',pid:PID,name:myName});
  else if(m.t==='full'){toast(T('full'));cleanup();clearSaved();show('room')}
@@ -733,7 +682,6 @@ function gData(m){if(mode!=='guest'||!m)return;gotAny=true;lastRx=Date.now();
 $('#jn').onclick=()=>{if(noNet())return;const c=$('#cd').value.trim();if(!/^\d{6}$/.test(c))return toast(T('enter'));
  cleanup();myName=nameOf();mode='guest';roomCode=c;gTry=0;okFlag=false;toast(T('connecting'));keepAwake();gStart(c)};
 
-/* coming back from WhatsApp / another app: reconnect */
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;
  try{if(mq&&!mq.connected&&!mq.reconnecting)mq.reconnect()}catch(e){}
  if(mode!=='off')keepAwake();
