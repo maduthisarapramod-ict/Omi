@@ -1,4 +1,4 @@
-const CACHE_NAME = 'omi-royal-offline-v1';
+const CACHE_NAME = 'omi-royal-offline-v2';
 const ASSETS = [
   './',
   './index.html',
